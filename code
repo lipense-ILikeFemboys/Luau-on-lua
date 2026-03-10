@@ -1,0 +1,256 @@
+--[[ 4:01pm
+agr sao 4:51 pm, mas eu terminei as 4:01, SEU 
+LIXO!
+
+Roblox try 5, pelas minhas contas.
+mas vi varios files de outros LuaU tests,
+mas apaguei tudo, entao na vdd esse e
+o 3 guardado no files, e o 5o LuaU try
+
+O dia é 21/02/2026, um sabado
+
+esse simulacao era p carregar um MUNDO.
+mas carregou bosta nenhuma
+quer dizer, ate que sim
+]]
+local game = { Services = { Workspace = {}, Gravity = 10, Render = 1 / 0.25}}
+		
+
+function game:GetService(name)
+		return self.Services[name]
+end
+local work = game:GetService("Workspace")
+
+local gravity = game:GetService("Gravity")
+local time = game:GetService("Render")
+
+
+local Vector3 = {}
+local VectorMeta = {}
+  
+VectorMeta.__tostring = function(v)
+		return ("X: ".. v.X.. " Y: ".. v.Y.. " Z: ".. v.Z)
+end
+VectorMeta.__add = function(a, b)
+		local x = a.X + b.X
+		local y = a.Y + b.Y
+		local z = a.Z + b.Z
+		return Vector3.new(x, y, z)
+end
+VectorMeta.__sub = function(a, b)
+		local x = a.X - b.X
+		local y = a.Y - b.Y
+		local z = a.Z - b.Z
+		return Vector3.new(x, y, z)
+end
+
+
+function Vector3.new(x, y, z)
+		local vec = {X = x, Y = y, Z = z}
+		setmetatable(vec, VectorMeta)
+		return vec
+end
+
+
+local Enum = {}
+Enum.PartClasses = {Part = {
+		Position = Vector3.new(0, 0, 0),
+		Size = Vector3.new(1, 1, 4),
+		CanCollide = true,
+		Anchored = true,
+		Parent = nil,
+		 ClassName = "Part",
+		Colliding = false
+}
+}
+
+
+
+local Instance = {}
+local InstanceMeta = {}
+
+
+InstanceMeta.__tostring = function(v)
+		return(v.Name)
+end
+
+
+
+function Instance.new(type, parent)
+		
+		local continue
+		for _, obj in pairs(Enum.PartClasses) do
+				if obj.ClassName == type then
+						continue = true
+						break
+				end
+		end
+		if not continue or not parent  then
+				print("\27[32m".. ((parent == nil and "Parent does not exist") or "Parent is available").. "\27[0m")
+				print("\27[36m".. ((continue == nil and "Type does not exist") or "Type is available").. "\27[0m")
+				return
+		end
+		
+		local instance = {}
+		instance.Name = tostring(type)
+		for i, v in pairs(Enum.PartClasses[type]) do
+				instance[i] = v
+		end
+		setmetatable(instance, InstanceMeta)
+		table.insert(work, instance)
+		return instance
+end
+
+----------------------------------------------------
+-------------------------- SCRIPT
+----------------------------------------------------
+
+
+local part = Instance.new("Part", work)
+part.Name = "Baseplate"
+part.Anchored = true
+part.Size = Vector3.new(100, 10, 100)
+print(part)
+
+local ActionList = { Names = {"ENTER", "F", "B", "L", "R", "J"}, Functions = {}}
+--[[
+enter cria o player, F vai pra.frente, B pra tras, L pra esquerda, R pra direita, e advinha? J para JUMP
+]]
+
+function ActionList.Functions.ENTER()
+		hrp = Instance.new("Part", work)
+		hrp.Name = "Player"
+		hrp.Anchored = false
+		hrp.Size = Vector3.new(1, 4, 2)
+		print(hrp)
+		print(hrp.Size)
+end
+function ActionList.Functions.F()
+ if not hrp then
+		print("\27[32mTheres no Humanoid\27[0m")
+		return
+ end
+		hrp.Position = hrp.Position + Vector3.new(0, 0, 1)
+		print(hrp.Position)
+end
+function ActionList.Functions.B()
+ if not hrp then
+		print("\27[32mTheres no Humanoid\27[0m")
+		return
+ end
+		hrp.Position = hrp.Position - Vector3.new(0, 0, 1)
+		print(hrp.Position)
+end
+function ActionList.Functions.L()
+ if not hrp then
+		print("\27[32mTheres no Humanoid\27[0m")
+		return
+ end
+		hrp.Position = hrp.Position - Vector3.new(1, 0, 0)
+		print(hrp.Position)
+end
+function ActionList.Functions.R()
+ if not hrp then
+		print("\27[32mTheres no Humanoid\27[0m")
+		return
+ end
+		hrp.Position = hrp.Position + Vector3.new(1, 0, 0)
+		print(hrp.Position)
+end
+
+function ApllyParams(t1, t2)
+		
+		for _, obj in pairs(t1) do
+				print(obj)
+		end
+		print("_____")
+		for _, obj in pairs(t2) do
+				print(obj)
+		end
+		print("------__-_-_-_-_-_-")
+		if t1.objMinY > t2.obj2MinY then
+				return false
+		end
+		
+end
+
+checkCollide = function()
+		
+		for _, obj in pairs(work) do
+				
+				if not obj.Anchored then
+						
+						local tpos, tsz = obj.Position, obj.Size
+						
+						local objBox = {
+								objMinX = tpos.X - (tsz.X / 2),
+						objMaxX = tpos.X + (tsz.X / 2),
+						objMinY = tpos.Y - (tsz.Y / 2),
+						 objMaxY = tpos.Y + (tsz.Y / 2),
+						objMinZ = tpos.Z - (tsz.Z / 2),
+						objMaxZ = tpos.Z + (tsz.Z / 2)
+						}
+						
+				for _, obj2 in pairs(work) do
+						if not (obj2 == obj) then
+								
+								if obj.CanCollide == true then
+										
+								local pos, sz = obj2.Position, obj2.Size
+										
+										local obj2Box = {
+										 obj2MinX = pos.X - (sz.X / 2),
+						 obj2MaxX = pos.X + (sz.X / 2),
+						obj2MinY = pos.Y - (sz.Y / 2),
+						 obj2MaxY = pos.Y + (sz.Y / 2),
+						 obj2MinZ = pos.Z - (sz.Z / 2),
+						obj2MaxZ = pos.Z + (sz.Z / 2)
+										}
+										
+										local isHit = ApllyParams(objBox, obj2Box)
+										if isHit then
+										obj.Colliding = true
+										return
+										end
+								else
+										obj.Position = obj.Position - Vector3.new(0, gravity * time, 0)
+								end
+						end
+				end
+						
+				end
+				obj.Position = obj.Position - Vector3.new(0, gravity * time, 0)
+				obj.Colliding = false
+		end
+end
+
+
+function ActionList.Functions.J()
+ if not hrp then
+		print("\27[32mTheres no Humanoid\27[0m")
+		return
+ end
+		hrp.Position = hrp.Position + Vector3.new(0, 5, 0)
+		print(hrp.Position)
+		
+		
+		while not hrp.Colliding do
+				os.execute("sleep ".. time)
+				checkCollide()
+		end
+end
+
+while true do
+		local nextStep = io.read()
+		local workin
+		for _, obj in pairs(ActionList.Names) do
+				if obj == string.upper(tostring(nextStep)) and not (hrp and tostring(nextStep) == "Enter")then
+						ActionList.Functions[obj]()
+						workin = true
+						break
+				end
+		end
+		if  not workin then
+										print("\27[32mFunction cant be assigned\27[0m")
+		end
+end
